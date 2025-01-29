@@ -46,3 +46,14 @@ Used to refer to sets of values related to a Pokemon's Stats.
     - Individual Values (IVs): individual, individual_values, iv, ivs
     - Effort Values (EVs): effort, effort_values, ev, evs
     - Raw, post-Calculation Stats: raw, actual, final
+
+***
+### Calculation Aliases
+Used to refer to mathemathical calculations.
+- Used In:
+  - Move Predicate condition
+
+- Any of the names following a Calculation type can be used to refer to it in features of this mod.
+  - Greater Than (>): greater/greater_than/>
+  - Less Than (<): less/less_than/<
+  - Equals (==): equal/equals/=/==
