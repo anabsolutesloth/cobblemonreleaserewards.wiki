@@ -123,3 +123,156 @@ Example Usage: Only gives reward when releasing a Pokemon with its Hidden Abilit
           ]
 ```
 ***
+
+### Nature Influence
+- ID "releaserewards:nature_influence
+
+- Checks if the Pokemon's original Nature influences the given stat in the specified way.
+  - Ex. Use: grant additional rewards if the Pokemon's Nature increases its Attack, or decreases its Defense.
+
+- Fields:
+  - Required
+    - "stat", String - defines the stat that is checked for. 'none' will check for a Neutral nature.
+  - Optional
+    - "positive", boolean - if true, Positive influence matches, if false, Negative influence matches. defaults to true.
+
+Example Usage: Only gives reward when releasing a Pokemon whose Original Nature boosts its Attack stat.
+```json
+          "conditions": [
+            {
+              "condition": "releaserewards:nature_influence",
+              "stat": "atk",
+              "positive": true
+            }
+          ]
+```
+***
+
+### Knows Move
+- ID "releaserewards:knows_move"
+
+- Checks of the Pokemon's known Moves include any of the specified Moves.
+  - Can be Inverted.
+  - Ex. Use: grant additional rewards for releasing Pokemon with Explosion moves.
+
+- Fields
+  - Required
+    - "moves", String list - Move names to match.
+  - Optional
+    - "invert", boolean - inverts when this condition passes.
+
+Example Usage: Only gives reward when releasing a Pokemon that knows Mach Punch, Drain Punch, or Dynamic Punch.
+```json
+          "conditions": [
+            {
+              "condition": "releaserewards:knows_move",
+              "moves": ["machpunch", "drainpunch", "dynamicpunch"]
+            }
+          ]
+```
+***
+
+### Evolution Stage
+- ID "releaserewards:evolution_stage"
+
+- Checks if the Pokemon's Stage in its Evolutionary Tree matches any provided number.
+  - Can be Inverted.
+  - Ex. Use: grant rewards for releasing Fully Evolved, Partially Evolved, or Unevolving Pokemon.
+
+- Fields:
+  - Required:
+    - "stages", Integer list - Evolutionary Tree positions to match.
+  - Optional
+    - "invert", boolean - inverts when this condition passes.
+
+Example Usage: Only gives reward when releasing a Second-Stage Pokemon. (ex: Linoone, Sliggoo, Floragato)
+```json
+          "conditions": [
+            {
+              "condition": "releaserewards:evolution_stage",
+              "stages": [2]
+            }
+          ]
+```
+***
+
+### Move Predicate
+- ID "releaserewards:move_predicate"
+
+- Checks if the Pokemon knows a Move that matches the specified properties.
+  - Ex. Use: Only add particular rewards if the Pokemon knew a Move of a certain Type, Base Power, and/or Category.
+
+- Fields (All Optional):
+  - "move_predicate", a Move Predicate object:
+      - "power", Integer - Base Power of the Move.
+      - "accuracy", Integer - Base Accuracy of the Move
+      - "type", String - Type of the Move.
+      - "category", String - Category of the Move. Accepted: physical/phys, special/spec, status/stat
+      - "priority", Integer - Priority Level of the move.
+      - "target", String, Target Alias - Target type of the Move.
+      - "max_pp", String - Base PP of the Move.
+  - "power_calc", String, Calculation Alias - Mathematical calculation used to compare Move Power. Default: =
+  - "accuracy_calc", String, Calculation Alias - Mathematical calculation used to compare Move Accuracy. Default: =
+
+Example Usage: Only gives reward when releasing a Pokemon that knows a move with 80 Base Power, 100% Accuracy, and 10 Base PP
+```json
+          "conditions": [
+            {
+              "condition": "releaserewards:move_predicate",
+              "move_predicate": {
+                "power": 80,
+                "accuracy": 100,
+                "maxpp": 10
+              },
+              "power_calc": "equal"
+            }
+          ]
+```
+***
+
+# The following features are currently unused in base Cobblemon, conditions are present for modpacks where they exist, aswell as for future versions.
+***
+
+### Tera Type
+- ID "releaserewards:tera_type"
+
+- Checks if the Pokemon's Tera Type is included in the list of specified types.
+  - Can be Inverted.
+  - Ex. Use: grant Tera Shards of the Pokemon's Tera Type.
+
+- Fields:
+  - Required
+    - "types", String list - List of Types that match.
+  - Optional
+    - "invert, boolean - inverts when this condition passes.
+
+Example Usage: Only give reward when the Pokemon has Normal as its Tera Type.
+```json
+          "conditions": [
+            {
+              "condition": "releaserewards:tera_type",
+              "types": ["cobblemon:normal"]
+            }
+          ]
+```
+***
+
+### G-Max Factor
+- ID "releaserewards:gmax_factor
+
+- Checks if the Pokemon has the specified state of Gigantamax Factor.
+  - Ex. Use: grant Dynamax-related items for releasing Pokemon with the GMax factor.
+
+- Fields:
+  - Required
+    - "gmax", boolean - true matches if the Pokemon has the GMax factor, false matches if it does not have the GMax factor.
+
+Example Usage: Only grant reward when releasing Pokemon with the Gigantamax Factor.
+```json
+          "condition": [
+            {
+              "condition": "releaserewards:gmax_factor",
+              "gmax": true
+            }
+          ]
+```
