@@ -230,7 +230,8 @@ Example Usage: Only gives reward when releasing a Pokemon that knows a move with
 ```
 ***
 
-# The following features are currently unused in base Cobblemon, conditions are present for modpacks where they exist, aswell as for future versions.
+# Unused in base Cobblemon
+The following features are currently unused in base Cobblemon, conditions are present for modpacks where they exist, aswell as for future versions.
 ***
 
 ### Tera Type
