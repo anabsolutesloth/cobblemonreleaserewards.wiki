@@ -181,7 +181,7 @@ Example Usage: Only gives reward when releasing a Pokemon that knows Mach Punch,
 
 - Fields:
   - Required:
-    - "stages", Integer list - Evolutionary Tree positions to match.
+    - "stages", Integer list - Evolutionary Tree positions to match. 0 is considered Unevolving/Single-stage.
   - Optional
     - "invert", boolean - inverts when this condition passes.
 
