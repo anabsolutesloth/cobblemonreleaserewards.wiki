@@ -61,7 +61,7 @@ Example Usage: Only gives reward when releasing Hisui-Bias Pokemon.
 
 - Fields:
   - Required
-    - "value_type", String - The name of the value to compare against.
+    - "value_type", String - The name of the value to compare against. Can be "level", "friendship", or a Stat Alias suffixed with "_stat", "_iv", or "_ev".
     - "range"
       - "min", Integer - the Minimum value for this condition to pass.
       - "max", Integer - the Maximum value for this condition to pass.
