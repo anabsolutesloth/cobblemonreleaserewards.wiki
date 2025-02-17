@@ -230,6 +230,52 @@ Example Usage: Only gives reward when releasing a Pokemon that knows a move with
 ```
 ***
 
+### Shiny
+- ID "releaserewards:shiny"
+
+- Checks if the Pokemon is Shiny.
+  - Can be Inverted.
+  - Ex. Use: Grant unique rewards for releasing Shiny Pokemon.
+
+- Fields:
+  - Optional
+    - "invert", boolean - inverts when this condition passes.
+
+Example Usage: Only grant reward when releasing a Shiny Pokemon.
+```json
+          "conditions": [
+            {
+              "condition": "releaserewards:shiny"
+            }
+          ]
+```
+***
+
+### Pokemon Properties
+- ID "releaserewards:pokemon_properties"
+
+- Compares the provided Pokemon Properties against those of the Release Pokemon. Matches if all specified properties are equal to the Pokemon's
+  - Can be inverted.
+  - Ex. Use: Grant rewards if the Pokemon has a specific Ability, Nature, and/or Pokeball.
+  - Not recommended for use if a dedicated condition already exists.
+
+- Fields:
+  - Required
+    - "properties", String - a String of Pokemon Properties to compare against.
+  - Optional
+    - "invert", boolean - inverts when this condition passes.
+
+Example Usage: Only grant reward for releasing a Pokemon with the Snow Warning ability, and a Hardy nature.
+```json
+          "conditions": [
+            {
+              "condition": "releaserewards:pokemon_properties",
+              "properties": "ability=snowwarning nature=hardy"
+            }
+          ]
+```
+***
+
 # Unused in base Cobblemon
 The following features are currently unused in base Cobblemon, conditions are present for modpacks where they exist, aswell as for future versions.
 ***
