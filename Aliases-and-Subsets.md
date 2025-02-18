@@ -2,6 +2,7 @@
 Used to refer to Pokemon Stats.
 - Used In:
   - Value Range condition (Stat, EV, and IV subtypes)
+  - Nature Influence condition
 
 - Any of the names following a Stat can be used to refer to it in features of the mod.
     - HP stat: hp, health, maxhp, maxhealth, max_hp, max_health
