@@ -275,6 +275,25 @@ Example Usage: Only grant reward for releasing a Pokemon with the Snow Warning a
           ]
 ```
 ***
+### Pokemon Type
+- ID "releaserewards:type"
+
+- Checks if the Pokemon's Type includes one of the specified Types.
+  - Ex. Use: Roll only the the Dark Type reward table, when the Pokemon is Dark-type.
+
+- Fields
+  - Required:
+    - "type", String - Type to compare against.
+
+Example Usage: only grant rewards when releasing Dark-type Pokemon.
+```json
+          "conditions": [
+            {
+              "condition": "releaserewards:type",
+              "type": "dark"
+            }
+          ]
+```
 
 # Unused in base Cobblemon
 The following features are currently unused in base Cobblemon, conditions are present for modpacks where they exist, aswell as for future versions.
