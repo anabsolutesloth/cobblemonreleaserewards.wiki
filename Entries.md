@@ -42,8 +42,8 @@ Example Usage: Grant EV-Reducing Berries, weighted to the Pokemon's Base Stats.
 
 - Fields: 
   - Optional
-    - "min_amount", Integer - Minimum amount of items that can be dropped. Defaults to 1.
-    - "max_amount", Integer - Maximum amount of items that can be dropped. Defaults to 1.
+    - "min_amount", Integer - Minimum amount of items that can be dropped.
+    - "max_amount", Integer - Maximum amount of items that can be dropped.
 
 Example Usage: Grants Items the Pokemon would drop when defeated.
 ```json
