@@ -38,20 +38,61 @@ Example Usage: Grant EV-Reducing Berries, weighted to the Pokemon's Base Stats.
 
 - Grants Items the Pokemon would drop when Defeated.
   - Ex. Use: See above.
+  - **NOTE**: Due to apparent weirdness between Java and Kotlin, providing a low range to this Entry may prevent drops specified later in a species' drop list from showing up. Not providing a range should mimic behavior from defeating Pokemon.
 
 - Fields: 
   - Optional
     - "min_amount", Integer - Minimum amount of items that can be dropped. Defaults to 1.
     - "max_amount", Integer - Maximum amount of items that can be dropped. Defaults to 1.
 
-Example Usage: Grants between 1 and 3 Items the Pokemon would drop when defeated.
+Example Usage: Grants Items the Pokemon would drop when defeated.
 ```json
       "entries": [
         {
           "type": "releaserewards:pokemon_drops",
-          "weight": 1,
-          "min_amount": 1,
-          "max_amount": 3
+          "weight": 1
+        }
+      ]
+```
+***
+
+### Type Rewards
+- ID "releaserewards:type_rewards"
+
+- Rolls the Type Reward table for a Type, either specified, or one of the released Pokemon's Types (chosen at random)
+  - Ex. Use: Always Roll the Fire Type Rewards when releasing a specific species of Pokemon who is not a Fire-type.
+
+- Fields
+  - Optional:
+    - "pokemon_type", String - The Type to roll the Reward Table for. If unspecified, chooses one of the Types of the released Pokemon, at random.
+
+Example Usage: Rolls the Reward Table for one of the released Pokemon's Types.
+```json
+      "entries": [
+        {
+          "type": "releaserewards:type_rewards"
+        }
+      ]
+```
+***
+
+### Species Rewards
+- ID "releaserewards:species_rewards"
+
+- Rolls the Species Reward Table for a Pokemon Species, either specified, or for the Species of the released Pokemon.
+  - Assumes the species is under the `cobblemon` namespace if unspecified. Species under custom namespaces must have it specified.
+  - Ex. Use: Roll Species Rewards for a Not Fully Evolved Species when releasing its Fully Evolved form.
+
+- Fields
+  - Optional:
+    - "species", String - The ID of the Species to roll the Reward Table of. If unspecified, rolls the Reward Table for the released Pokemon's Species.
+
+Example Usage: Rolls the Gimmighoul species table.
+```json
+      "entries": [
+        {
+          "type": "releaserewards:species_rewards",
+          "species": "gimmighoul"
         }
       ]
 ```
